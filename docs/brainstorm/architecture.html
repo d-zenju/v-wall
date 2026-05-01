@@ -1,0 +1,64 @@
+<h2>アーキテクチャ概要</h2>
+<p class="subtitle">v-wall アプリ — システム全体の構成</p>
+
+<div style="font-family: monospace; font-size: 13px; line-height: 1.8; background: #1a1a2e; color: #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0;">
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+
+    <div style="border: 2px solid #4fc3f7; border-radius: 8px; padding: 16px; background: #0d2137;">
+      <div style="color: #4fc3f7; font-weight: bold; margin-bottom: 8px;">📡 センサー層</div>
+      <div style="color: #b0c4de;">・GPS（FusedLocationProvider）</div>
+      <div style="color: #b0c4de;">・コンパス（磁気センサー）</div>
+      <div style="color: #b0c4de; margin-top: 8px; font-size: 11px; opacity: 0.7;">→ Kalman フィルターで融合</div>
+    </div>
+
+    <div style="border: 2px solid #81c784; border-radius: 8px; padding: 16px; background: #0d2137;">
+      <div style="color: #81c784; font-weight: bold; margin-bottom: 8px;">🗺️ 仮想壁データ</div>
+      <div style="color: #b0c4de;">・東電堀プリセット（固定）</div>
+      <div style="color: #b0c4de;">・管理者による調整（任意）</div>
+      <div style="color: #b0c4de; margin-top: 8px; font-size: 11px; opacity: 0.7;">→ GeoJSON でローカル保存</div>
+    </div>
+
+  </div>
+
+  <div style="text-align: center; color: #888; margin: 8px 0;">↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓</div>
+
+  <div style="border: 2px solid #ff8a65; border-radius: 8px; padding: 16px; background: #1a0d00; margin: 12px 0; text-align: center;">
+    <div style="color: #ff8a65; font-weight: bold; font-size: 15px;">⚙️ プロキシミティエンジン</div>
+    <div style="color: #b0c4de; margin-top: 8px;">現在地 + 艇首方位 → 最近接壁点までの距離・相対角度を計算</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; font-size: 11px;">
+      <div style="background: #2d1400; border-radius: 4px; padding: 8px; color: #ffcc80;">50m 閾値<br/>通常警告</div>
+      <div style="background: #3d1a00; border-radius: 4px; padding: 8px; color: #ffb74d;">30m 閾値<br/>注意警告</div>
+      <div style="background: #5d2000; border-radius: 4px; padding: 8px; color: #ff8a65;">10m 閾値<br/>危険警告 + 継続</div>
+    </div>
+  </div>
+
+  <div style="text-align: center; color: #888; margin: 8px 0;">↓</div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;">
+
+    <div style="border: 2px solid #ce93d8; border-radius: 8px; padding: 16px; background: #1a0d2e;">
+      <div style="color: #ce93d8; font-weight: bold; margin-bottom: 8px;">🔊 アラートエンジン</div>
+      <div style="color: #b0c4de;">・TTS 音声読み上げ</div>
+      <div style="color: #b0c4de;">・距離連動ビープ音</div>
+      <div style="color: #b0c4de; font-size: 11px; opacity: 0.7; margin-top: 8px;">「右前方45度、20メートル」</div>
+    </div>
+
+    <div style="border: 2px solid #80cbc4; border-radius: 8px; padding: 16px; background: #0d1a1a;">
+      <div style="color: #80cbc4; font-weight: bold; margin-bottom: 8px;">🖥️ 管理者UI</div>
+      <div style="color: #b0c4de;">・地図上で仮想壁を調整</div>
+      <div style="color: #b0c4de;">・閾値・オフセット設定</div>
+      <div style="color: #b0c4de; font-size: 11px; opacity: 0.7; margin-top: 8px;">レース前に運営者が操作</div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 20px; border: 1px solid #333; border-radius: 8px; padding: 12px; background: #111;">
+    <div style="color: #888; font-size: 11px; text-align: center;">
+      React Native (Android) — APK 直配布 — バックグラウンド動作対応
+    </div>
+  </div>
+
+</div>
+
+<p style="color: #888; font-size: 13px; text-align: center;">この構成で問題なければターミナルで「OK」と教えてください</p>
