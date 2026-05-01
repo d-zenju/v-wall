@@ -1,7 +1,25 @@
 {
   "expo": {
-    "name": "v-wall-init",
-    "slug": "v-wall-init",
-    "version": "1.0.0"
+    "name": "v-wall",
+    "slug": "v-wall",
+    "version": "1.0.0",
+    "android": {
+      "package": "jp.sailing.vwall",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "レースセーリング中に岸壁への接近を検知するため、位置情報を常に取得します。"
+        }
+      ]
+    ]
   }
 }

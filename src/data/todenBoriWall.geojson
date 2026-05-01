@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "東電堀 仮想壁プリセット",
+        "note": "PLACEHOLDER: 実地GPSトレースで座標を置き換えること。現在値はダミー。岸壁より約5m内側に設定すること。",
+        "safetyMarginMeters": 5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [139.7920, 35.6510],
+          [139.7930, 35.6510],
+          [139.7930, 35.6520],
+          [139.7920, 35.6520],
+          [139.7920, 35.6510]
+        ]
+      }
+    }
+  ]
+}
